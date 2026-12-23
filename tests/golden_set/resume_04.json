@@ -1,0 +1,6 @@
+{
+  "resume_id": "resume_04",
+  "candidate_name": "Candidate 04",
+  "resume_text": "Backend developer with Java, Spring Boot, REST API, Docker and PostgreSQL experience.",
+  "expected_skills": ["Java", "Spring Boot", "REST API", "Docker", "PostgreSQL"]
+}

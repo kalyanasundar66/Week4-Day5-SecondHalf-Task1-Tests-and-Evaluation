@@ -1,0 +1,6 @@
+{
+  "resume_id": "resume_01",
+  "candidate_name": "Candidate 01",
+  "resume_text": "Python developer with experience in Python, SQL, Pandas, NumPy and Machine Learning.",
+  "expected_skills": ["Python", "SQL", "Pandas", "NumPy", "Machine Learning"]
+}

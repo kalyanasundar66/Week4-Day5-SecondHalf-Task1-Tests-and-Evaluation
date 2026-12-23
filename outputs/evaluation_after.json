@@ -1,0 +1,657 @@
+{
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "evaluation_type": "Actual Gemini API extraction",
+    "golden_dataset_size": 8,
+    "before_prompt_improvement": {
+        "total_resumes": 8,
+        "total_true_positive": 39,
+        "total_false_positive": 1,
+        "total_false_negative": 0,
+        "precision": 0.975,
+        "recall": 1.0,
+        "f1_score": 0.9873,
+        "resume_results": [
+            {
+                "resume_id": "resume_01",
+                "expected_skills": [
+                    "Python",
+                    "SQL",
+                    "Pandas",
+                    "NumPy",
+                    "Machine Learning"
+                ],
+                "predicted_skills": [
+                    "Python",
+                    "SQL",
+                    "Pandas",
+                    "NumPy",
+                    "Machine Learning"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_02",
+                "expected_skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Tableau",
+                    "Python"
+                ],
+                "predicted_skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Tableau",
+                    "Python"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_03",
+                "expected_skills": [
+                    "TensorFlow",
+                    "PyTorch",
+                    "Scikit-learn",
+                    "Deep Learning"
+                ],
+                "predicted_skills": [
+                    "Machine Learning",
+                    "TensorFlow",
+                    "PyTorch",
+                    "Scikit-learn",
+                    "Deep Learning"
+                ],
+                "metrics": {
+                    "true_positive": 4,
+                    "false_positive": 1,
+                    "false_negative": 0,
+                    "precision": 0.8,
+                    "recall": 1.0,
+                    "f1_score": 0.8889
+                }
+            },
+            {
+                "resume_id": "resume_04",
+                "expected_skills": [
+                    "Java",
+                    "Spring Boot",
+                    "REST API",
+                    "Docker",
+                    "PostgreSQL"
+                ],
+                "predicted_skills": [
+                    "Java",
+                    "Spring Boot",
+                    "REST API",
+                    "Docker",
+                    "PostgreSQL"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_05",
+                "expected_skills": [
+                    "AWS",
+                    "Azure",
+                    "Kubernetes",
+                    "Terraform",
+                    "Linux"
+                ],
+                "predicted_skills": [
+                    "AWS",
+                    "Azure",
+                    "Kubernetes",
+                    "Terraform",
+                    "Linux"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_06",
+                "expected_skills": [
+                    "NLP",
+                    "LangChain",
+                    "RAG",
+                    "Transformers",
+                    "Hugging Face"
+                ],
+                "predicted_skills": [
+                    "NLP",
+                    "LangChain",
+                    "RAG",
+                    "Transformers",
+                    "Hugging Face"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_07",
+                "expected_skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React",
+                    "TypeScript"
+                ],
+                "predicted_skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React",
+                    "TypeScript"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_08",
+                "expected_skills": [
+                    "SQL",
+                    "MySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "Database Optimization"
+                ],
+                "predicted_skills": [
+                    "SQL",
+                    "MySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "database optimization"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            }
+        ]
+    },
+    "after_prompt_improvement": {
+        "total_resumes": 8,
+        "total_true_positive": 39,
+        "total_false_positive": 0,
+        "total_false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "resume_results": [
+            {
+                "resume_id": "resume_01",
+                "expected_skills": [
+                    "Python",
+                    "SQL",
+                    "Pandas",
+                    "NumPy",
+                    "Machine Learning"
+                ],
+                "predicted_skills": [
+                    "Python",
+                    "SQL",
+                    "Pandas",
+                    "NumPy",
+                    "Machine Learning"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_02",
+                "expected_skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Tableau",
+                    "Python"
+                ],
+                "predicted_skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Tableau",
+                    "Python"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_03",
+                "expected_skills": [
+                    "TensorFlow",
+                    "PyTorch",
+                    "Scikit-learn",
+                    "Deep Learning"
+                ],
+                "predicted_skills": [
+                    "TensorFlow",
+                    "PyTorch",
+                    "Scikit-learn",
+                    "Deep Learning"
+                ],
+                "metrics": {
+                    "true_positive": 4,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_04",
+                "expected_skills": [
+                    "Java",
+                    "Spring Boot",
+                    "REST API",
+                    "Docker",
+                    "PostgreSQL"
+                ],
+                "predicted_skills": [
+                    "Java",
+                    "Spring Boot",
+                    "REST API",
+                    "Docker",
+                    "PostgreSQL"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_05",
+                "expected_skills": [
+                    "AWS",
+                    "Azure",
+                    "Kubernetes",
+                    "Terraform",
+                    "Linux"
+                ],
+                "predicted_skills": [
+                    "AWS",
+                    "Azure",
+                    "Kubernetes",
+                    "Terraform",
+                    "Linux"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_06",
+                "expected_skills": [
+                    "NLP",
+                    "LangChain",
+                    "RAG",
+                    "Transformers",
+                    "Hugging Face"
+                ],
+                "predicted_skills": [
+                    "NLP",
+                    "LangChain",
+                    "RAG",
+                    "Transformers",
+                    "Hugging Face"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_07",
+                "expected_skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React",
+                    "TypeScript"
+                ],
+                "predicted_skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React",
+                    "TypeScript"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_08",
+                "expected_skills": [
+                    "SQL",
+                    "MySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "Database Optimization"
+                ],
+                "predicted_skills": [
+                    "SQL",
+                    "MySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "database optimization"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            }
+        ]
+    },
+    "second_improved_prompt_run": {
+        "total_resumes": 8,
+        "total_true_positive": 39,
+        "total_false_positive": 0,
+        "total_false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "resume_results": [
+            {
+                "resume_id": "resume_01",
+                "expected_skills": [
+                    "Python",
+                    "SQL",
+                    "Pandas",
+                    "NumPy",
+                    "Machine Learning"
+                ],
+                "predicted_skills": [
+                    "Python",
+                    "SQL",
+                    "Pandas",
+                    "NumPy",
+                    "Machine Learning"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_02",
+                "expected_skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Tableau",
+                    "Python"
+                ],
+                "predicted_skills": [
+                    "Excel",
+                    "SQL",
+                    "Power BI",
+                    "Tableau",
+                    "Python"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_03",
+                "expected_skills": [
+                    "TensorFlow",
+                    "PyTorch",
+                    "Scikit-learn",
+                    "Deep Learning"
+                ],
+                "predicted_skills": [
+                    "TensorFlow",
+                    "PyTorch",
+                    "Scikit-learn",
+                    "Deep Learning"
+                ],
+                "metrics": {
+                    "true_positive": 4,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_04",
+                "expected_skills": [
+                    "Java",
+                    "Spring Boot",
+                    "REST API",
+                    "Docker",
+                    "PostgreSQL"
+                ],
+                "predicted_skills": [
+                    "Java",
+                    "Spring Boot",
+                    "REST API",
+                    "Docker",
+                    "PostgreSQL"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_05",
+                "expected_skills": [
+                    "AWS",
+                    "Azure",
+                    "Kubernetes",
+                    "Terraform",
+                    "Linux"
+                ],
+                "predicted_skills": [
+                    "AWS",
+                    "Azure",
+                    "Kubernetes",
+                    "Terraform",
+                    "Linux"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_06",
+                "expected_skills": [
+                    "NLP",
+                    "LangChain",
+                    "RAG",
+                    "Transformers",
+                    "Hugging Face"
+                ],
+                "predicted_skills": [
+                    "NLP",
+                    "LangChain",
+                    "RAG",
+                    "Transformers",
+                    "Hugging Face"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_07",
+                "expected_skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React",
+                    "TypeScript"
+                ],
+                "predicted_skills": [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React",
+                    "TypeScript"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            },
+            {
+                "resume_id": "resume_08",
+                "expected_skills": [
+                    "SQL",
+                    "MySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "Database Optimization"
+                ],
+                "predicted_skills": [
+                    "SQL",
+                    "MySQL",
+                    "MongoDB",
+                    "PostgreSQL",
+                    "database optimization"
+                ],
+                "metrics": {
+                    "true_positive": 5,
+                    "false_positive": 0,
+                    "false_negative": 0,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1_score": 1.0
+                }
+            }
+        ]
+    },
+    "score_stability": {
+        "run_1_f1_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "run_2_f1_scores": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "average_f1_difference": 0.0
+    }
+}

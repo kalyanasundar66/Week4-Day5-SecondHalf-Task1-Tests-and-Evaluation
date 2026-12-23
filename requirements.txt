@@ -1,0 +1,10 @@
+﻿fastapi
+uvicorn
+python-multipart
+pymupdf
+google-genai
+pydantic
+python-dotenv
+pytest
+pytest-cov
+httpx

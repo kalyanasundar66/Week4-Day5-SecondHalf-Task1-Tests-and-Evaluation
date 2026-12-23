@@ -1,0 +1,6 @@
+{
+  "resume_id": "resume_05",
+  "candidate_name": "Candidate 05",
+  "resume_text": "Cloud engineer with AWS, Azure, Kubernetes, Terraform and Linux experience.",
+  "expected_skills": ["AWS", "Azure", "Kubernetes", "Terraform", "Linux"]
+}
