@@ -1,28 +1,27 @@
 # AI Resume Analyzer – Tests and Evaluation
 
-A Python-based AI Resume Analyzer that extracts structured information from resumes, evaluates candidates against job descriptions, and validates application quality through automated testing and prompt evaluation.
+A Python-based AI Resume Analyzer project focused on testing, evaluating, and improving an LLM-powered resume analysis application.
 
-This project focuses on API testing, LLM response validation, retry handling, golden dataset evaluation, prompt improvement, consistency testing, and code coverage measurement.
+This project demonstrates automated API testing, mocked LLM responses, skill extraction evaluation, prompt improvement, consistency measurement, and code coverage analysis.
 
 ---
 
 ## 1. Project Overview
 
-The AI Resume Analyzer accepts resume content and a job description, processes the information using the Google Gemini language model, and returns structured candidate analysis.
+The AI Resume Analyzer processes resume content and job descriptions using the Google Gemini language model and returns structured candidate analysis.
 
-The project includes:
+This project focuses on validating the reliability and quality of the application through:
 
-- Resume analysis using an LLM.
-- Structured JSON extraction and validation.
-- Retry handling for invalid JSON and schema responses.
+- Automated pytest testing.
 - FastAPI endpoint testing using TestClient.
-- Mocked Gemini API testing using pytest.
-- Validation of empty, invalid, and corrupt resume files.
+- Mocked Gemini API responses.
+- Invalid JSON handling and retry testing.
+- Empty file and unsupported file type validation.
 - Golden dataset evaluation using eight sample resumes.
-- Precision, recall, and F1-score calculation.
+- Skill extraction precision, recall, and F1-score calculation.
 - Baseline and improved prompt comparison.
-- Repeated evaluation to measure consistency.
-- Automated test coverage measurement using pytest-cov.
+- Repeated evaluation to measure score consistency.
+- Code coverage measurement using pytest-cov.
 
 ## 2. Technology Stack
 
@@ -30,14 +29,14 @@ The project includes:
 |---|---|
 | Python | Application development |
 | FastAPI | REST API development |
-| Google Gemini API | AI-powered resume analysis |
+| Google Gemini API | LLM-powered resume analysis |
 | Pydantic | Structured data validation |
 | Pytest | Automated testing |
 | FastAPI TestClient | API endpoint testing |
-| Pytest-cov | Code coverage measurement |
-| Python-dotenv | Environment variable management |
+| Pytest-cov | Code coverage |
+| Python-dotenv | Environment configuration |
 | PyMuPDF | PDF text extraction |
-| JSON | Structured extraction and evaluation reports |
+| JSON | Structured evaluation reports |
 
 **LLM Model:** `gemini-3.5-flash-lite`
 
@@ -94,7 +93,7 @@ Tests and Evaluation/
 └── README.md
 ```
 
-**Note:** The `.env` file is created locally and is excluded from Git. Never commit your Gemini API key.
+**Security note:** The `.env` file is created locally and excluded from Git. Never commit your Gemini API key.
 
 ## 4. Installation and Setup
 
@@ -119,11 +118,11 @@ cd Week4-Day5-SecondHalf-Task1-Tests-and-Evaluation
 
 ### Step 3: Create a virtual environment
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-Activate it on Windows PowerShell:
+Activate it:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -154,7 +153,7 @@ Start the FastAPI application:
 uvicorn app.main:app --reload
 ```
 
-Open the API documentation:
+Open API documentation:
 
 ```text
 http://127.0.0.1:8000/docs
@@ -167,15 +166,17 @@ http://127.0.0.1:8000/docs
 | GET | `/health` | Checks API health |
 | POST | `/analyze` | Analyzes an uploaded resume against a job description |
 
-The `/analyze` endpoint accepts a resume file and a job description and returns structured candidate analysis, matching information, token usage, and estimated cost as implemented by the API.
+The `/analyze` endpoint accepts a resume file and job description and returns structured candidate analysis, matching information, token usage, and estimated cost.
 
 ## 6. Automated Testing
 
-The project uses pytest to test application functionality, API endpoints, evaluation logic, and prompt behaviour.
+The project uses pytest to validate the application, API endpoints, evaluation logic, and prompt behaviour.
 
 ### 6.1 Analyzer service tests
 
-The analyzer service tests cover:
+**File:** `tests/test_analyzer.py`
+
+The analyzer tests cover:
 
 - Successful resume analysis.
 - Invalid JSON followed by successful retry.
@@ -186,17 +187,19 @@ The analyzer service tests cover:
 - Missing API key.
 - Gemini API failure handling.
 
-**Test file:** `tests/test_analyzer.py`
-
 ### 6.2 API tests
 
-The API tests cover:
+**File:** `tests/test_api.py`
+
+The API tests use FastAPI TestClient and mocked Gemini responses.
+
+They cover:
 
 - Health endpoint.
-- Successful analysis.
+- Successful resume analysis.
+- Invalid JSON followed by successful retry through the API.
 - Empty resume file.
 - Unsupported file type.
-- Invalid JSON followed by successful retry through the API.
 - Empty job description.
 - Invalid UTF-8 text file.
 - Successful PDF upload.
@@ -204,46 +207,48 @@ The API tests cover:
 - PDF without readable text.
 - Analyzer service failure.
 
-The invalid JSON retry test uses FastAPI TestClient and mocks the Gemini client. It verifies that the actual analyzer retry logic is executed without making a real Gemini API request.
-
-**Test file:** `tests/test_api.py`
+The invalid JSON retry test exercises the actual analyzer retry logic through a real FastAPI TestClient request. Only the external Gemini client is mocked.
 
 ### 6.3 Evaluation tests
 
-The evaluation tests cover:
+**File:** `tests/test_evaluation.py`
+
+These tests cover:
 
 - Golden dataset validation.
 - Expected skill validation.
 - Skill normalization.
-- Precision and recall calculations.
+- Precision calculation.
+- Recall calculation.
+- F1-score calculation.
 - Missing skill handling.
 - Extra skill handling.
 - Case-insensitive skill matching.
 - Prediction count mismatch.
 - Aggregate evaluation metrics.
 
-**Test file:** `tests/test_evaluation.py`
-
 ### 6.4 Prompt tests
 
-The prompt tests cover:
+**File:** `tests/test_prompts.py`
 
-- Baseline prompt validation.
-- Improved prompt validation.
-- Improved prompt extraction rules.
+These tests validate:
+
+- Baseline prompt existence.
+- Improved prompt existence.
+- Skill extraction rules.
 - JSON output instructions.
-- Resume placeholder validation.
-
-**Test file:** `tests/test_prompts.py`
+- Resume text placeholder.
 
 ### 6.5 Evaluation pipeline tests
 
-The evaluation pipeline tests cover:
+**File:** `tests/test_run_evaluation.py`
 
-- Score difference calculation.
+These tests cover:
+
+- Average F1-score difference calculation.
 - Evaluation report generation.
 - Request pacing.
-- Retryable and non-retryable error handling.
+- Retryable and non-retryable API error handling.
 - Prompt preparation.
 - Resume text validation.
 - Gemini response validation.
@@ -253,8 +258,6 @@ The evaluation pipeline tests cover:
 - Overall evaluation metrics.
 - Empty dataset handling.
 - Complete evaluation pipeline validation.
-
-**Test file:** `tests/test_run_evaluation.py`
 
 ## 7. Running the Tests
 
@@ -276,6 +279,12 @@ python -m pytest tests/test_api.py -v
 python -m pytest tests/test_analyzer.py -v
 ```
 
+### Run evaluation tests
+
+```powershell
+python -m pytest tests/test_evaluation.py -v
+```
+
 ### Run evaluation pipeline tests
 
 ```powershell
@@ -288,9 +297,7 @@ python -m pytest tests/test_run_evaluation.py -v
 python -m pytest --cov=app --cov-report=term-missing --cov-report=html
 ```
 
-### Open the HTML coverage report
-
-After generating the report, open:
+Open the generated HTML coverage report:
 
 ```text
 htmlcov/index.html
@@ -298,7 +305,7 @@ htmlcov/index.html
 
 ## 8. Test Results
 
-The following results were verified from the latest pytest execution.
+The latest recorded pytest execution completed successfully.
 
 ### Test suite summary
 
@@ -311,23 +318,24 @@ The following results were verified from the latest pytest execution.
 | Evaluation pipeline tests | 46 |
 | **Total** | **81** |
 
-### Final test execution
+### Test execution result
 
 ```text
-=====================================================
-81 passed in 1.60s
-=====================================================
+81 passed
+0 failed
 ```
 
-- Total tests: **81**
-- Passed: **81**
-- Failed: **0**
+**Total tests:** 81
 
-All automated tests passed successfully.
+**Passed:** 81
+
+**Failed:** 0
+
+All 81 automated tests passed successfully.
 
 ## 9. Code Coverage Report
 
-The coverage report was generated using pytest-cov.
+Code coverage was measured using pytest-cov.
 
 ### Coverage results
 
@@ -343,22 +351,29 @@ The coverage report was generated using pytest-cov.
 
 ### Uncovered statements
 
-Only two statements remain uncovered:
+Two statements remain uncovered:
 
 - `app/evaluation/run_evaluation.py` – line 661.
 - `app/services/analyzer.py` – line 97.
 
 **Overall code coverage: 99%.**
 
-This indicates that the automated test suite exercises nearly all measured application statements. The remaining uncovered statements are identified above for future testing improvements.
+The automated tests exercise nearly all measured application statements. The two uncovered statements are documented for future testing improvements.
 
 ## 10. Golden Dataset Evaluation
 
-A golden dataset containing eight sample resumes was created for evaluating skill extraction quality.
+A golden dataset containing eight sample resumes was created to evaluate skill extraction quality.
 
-Each JSON record contains the resume information and expected skills used as the reference for evaluation.
+Each JSON record contains:
 
-The evaluator compares the extracted skills against the expected skills and calculates precision, recall, and F1-score.
+- Resume ID.
+- Candidate name.
+- Resume text.
+- Expected skills.
+
+The evaluation pipeline extracts skills from each resume and compares the predictions against the expected skills.
+
+The evaluator calculates true positives, false positives, false negatives, precision, recall, and F1-score.
 
 ### Evaluation metrics
 
@@ -388,51 +403,75 @@ F1 = 2 \times \frac{Precision \times Recall}{Precision+Recall}
 
 Where:
 
-- TP = True Positives
-- FP = False Positives
-- FN = False Negatives
+- TP = True Positives.
+- FP = False Positives.
+- FN = False Negatives.
+
+These metrics evaluate skill extraction quality rather than overall candidate-job matching accuracy.
 
 ## 11. Baseline vs Improved Prompt Evaluation
 
 The baseline prompt was compared with an improved prompt using the same eight-resume golden dataset.
 
-The baseline prompt used simpler extraction instructions.
+### Baseline prompt
 
-The improved prompt introduced clearer extraction rules, including:
+The baseline prompt used simple instructions to extract technical skills and return JSON.
 
-- Extract skills supported by the resume.
-- Include skills mentioned in professional experience, projects, and education.
-- Normalize skill names and common terminology.
-- Avoid inferring unsupported skills from job titles or context.
-- Remove duplicate skills.
-- Return valid JSON in the required format.
+### Biggest weakness identified
+
+The baseline prompt generated one unsupported skill:
+
+- Resume: `resume_03`
+- False-positive skill: `Machine Learning`
+- Expected skills included TensorFlow, PyTorch, Scikit-learn, and Deep Learning.
+
+This increased false positives and reduced precision.
+
+### Prompt improvement
+
+The improved prompt introduced more explicit extraction rules:
+
+1. Extract skills supported by the resume.
+2. Include skills mentioned in projects, professional experience, and education.
+3. Recognize full names and common technical terminology.
+4. Use standard skill names.
+5. Do not infer skills from job titles or unrelated context.
+6. Do not add unsupported skills.
+7. Remove duplicate skills.
+8. Return valid JSON only.
 
 ### Actual evaluation results
 
 | Metric | Baseline Prompt | Improved Prompt |
 |---|---:|---:|
+| Total resumes | 8 | 8 |
+| True positives | 39 | 39 |
+| False positives | 1 | 0 |
+| False negatives | 0 | 0 |
 | Precision | 0.975 | 1.000 |
 | Recall | 1.000 | 1.000 |
 | F1-score | 0.9873 | 1.000 |
 
 ### Improvement observed
 
-- Precision improved from 0.975 to 1.000.
+- Precision increased from 0.975 to 1.000.
 - Recall remained at 1.000.
-- F1-score improved from 0.9873 to 1.000.
-- The improved prompt achieved perfect measured extraction metrics on the eight-resume golden dataset.
+- F1-score increased from 0.9873 to 1.000.
+- The false-positive `Machine Learning` extraction in `resume_03` was eliminated.
+- All eight resumes achieved perfect measured precision, recall, and F1-score after prompt improvement.
 
-The baseline prompt produced one imperfect result for `resume_03`, with precision of 0.8 and recall of 1.0 because of one false-positive skill: `Machine Learning`.
-
-The improved prompt removed this false-positive extraction.
-
-All eight resumes achieved precision, recall, and F1-score of 1.0 with the improved prompt.
-
-**Important:** These results represent observed performance on this particular eight-resume golden dataset. They do not guarantee perfect extraction accuracy on larger or real-world resume datasets.
+**Important:** These are actual observed results on the current eight-resume golden dataset. They do not guarantee perfect extraction performance on larger or real-world resume datasets.
 
 ## 12. Consistency Evaluation
 
 The improved prompt was executed twice using the same eight-resume golden dataset.
+
+Both runs used:
+
+- Model: `gemini-3.5-flash-lite`
+- Temperature: `0`
+- Golden dataset size: 8 resumes
+- Same improved prompt.
 
 ### Results
 
@@ -442,69 +481,81 @@ The improved prompt was executed twice using the same eight-resume golden datase
 | Recall | 1.000 | 1.000 |
 | F1-score | 1.000 | 1.000 |
 
-### Average per-resume F1-score difference
+### Average score difference
+
+The evaluation calculates the average absolute per-resume F1-score difference between the two improved-prompt runs.
+
+\[
+Average\ Difference =
+\frac{\sum_{i=1}^{n}|F1_{run1,i}-F1_{run2,i}|}{n}
+\]
+
+Recorded result:
 
 ```text
-0.0
+Average per-resume F1-score difference: 0.0
 ```
 
-Both evaluation runs produced identical measured F1-scores for all eight resumes.
+Both runs produced identical measured F1-scores for all eight resumes.
 
-This demonstrates consistency across the two observed evaluation runs on the current golden dataset.
+This indicates consistent extraction scores across the two observed runs on the current golden dataset.
+
+**Note:** This is the average F1-score difference, not the difference between candidate-job matching scores.
 
 ## 13. Evaluation Reports
 
-The evaluation pipeline generates JSON reports in the `outputs/` directory.
+The evaluation pipeline saves JSON reports in the `outputs/` directory.
 
 | File | Description |
 |---|---|
 | `evaluation_before.json` | Baseline prompt evaluation results |
-| `evaluation_after.json` | Improved prompt evaluation results |
+| `evaluation_after.json` | Baseline results, improved prompt results, second improved run, and score stability |
 
-Run the evaluation pipeline using:
+Run the evaluation pipeline:
 
 ```powershell
 python -m app.evaluation.run_evaluation
 ```
 
+A valid Gemini API key is required for live evaluation.
+
 The pipeline:
 
 1. Loads the configured Gemini model.
-2. Reads the golden dataset.
+2. Reads the eight-resume golden dataset.
 3. Evaluates the baseline prompt.
 4. Evaluates the improved prompt.
 5. Executes the improved prompt a second time.
 6. Calculates precision, recall, and F1-score.
-7. Calculates the average per-resume F1-score difference.
-8. Saves the evaluation reports in JSON format.
+7. Calculates average per-resume F1-score difference.
+8. Saves the evaluation reports as JSON files.
 
-A valid Gemini API key is required to run the live evaluation pipeline.
-
-The automated pytest suite uses mocked responses for its tests, so running the test suite does not require real Gemini API calls.
+The automated pytest suite uses mocked responses and does not require live Gemini API calls.
 
 ## 14. Key Learnings
 
 Through this project, the following concepts were practised:
 
-- Writing automated tests for LLM-powered applications.
-- Testing FastAPI endpoints using TestClient.
-- Mocking external Gemini API responses.
-- Testing invalid JSON and retry mechanisms.
-- Validating structured JSON outputs.
-- Testing file upload and input validation.
-- Building a golden dataset for evaluation.
-- Measuring extraction quality using precision, recall, and F1-score.
-- Comparing baseline and improved prompts.
-- Checking consistency across repeated evaluation runs.
-- Measuring code coverage using pytest-cov.
-- Identifying uncovered code statements.
+- Automated testing of LLM-powered applications.
+- FastAPI endpoint testing using TestClient.
+- Mocking external LLM API responses.
+- Invalid JSON handling and retry testing.
+- Structured JSON validation.
+- File upload validation.
+- Golden dataset creation.
+- Skill extraction evaluation.
+- Precision, recall, and F1-score calculation.
+- Baseline and improved prompt comparison.
+- Consistency measurement across repeated runs.
+- Code coverage analysis using pytest-cov.
+- Identification of uncovered application statements.
 
 ## 15. Limitations
 
 - The golden dataset contains only eight sample resumes.
-- Evaluation metrics may differ with larger or more diverse datasets.
-- LLM outputs can vary depending on model behaviour and configuration.
-- A perfect score on the current dataset does not establish universal extraction accuracy.
+- Evaluation results may differ on larger and more diverse datasets.
+- LLM responses can vary depending on model behaviour.
+- Perfect results on the current dataset do not establish universal extraction accuracy.
 - Live evaluation requires Gemini API access and available API quota.
 - The current coverage report contains two uncovered statements.
 
@@ -512,12 +563,12 @@ Through this project, the following concepts were practised:
 
 - Expand the golden dataset with more diverse resumes.
 - Add additional edge-case and multilingual resume tests.
-- Evaluate extraction performance across multiple LLM models.
-- Add more detailed field-level evaluation.
+- Evaluate multiple LLM models.
+- Add detailed field-level evaluation.
 - Introduce continuous integration using GitHub Actions.
 - Add regression tests for future prompt changes.
 - Improve fairness evaluation across different resume formats and candidate backgrounds.
-- Add additional tests for currently uncovered statements.
+- Add tests for currently uncovered statements.
 
 ## 17. Author
 
@@ -533,16 +584,17 @@ https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task1-Tests-and-Evaluat
 
 ## Project Status
 
-**Automated tests:** 81 passed
+| Item | Result |
+|---|---|
+| Automated tests | 81 passed |
+| Failed tests | 0 |
+| Code coverage | 99% |
+| Golden dataset | 8 resumes |
+| Baseline precision | 0.975 |
+| Improved precision | 1.000 |
+| Baseline recall | 1.000 |
+| Improved recall | 1.000 |
+| Improved F1-score | 1.000 |
+| Average per-resume F1 difference | 0.0 |
 
-**Failed tests:** 0
-
-**Overall code coverage:** 99%
-
-**Golden dataset:** 8 resumes
-
-**Improved prompt F1-score:** 1.000
-
-**Average per-resume F1-score difference:** 0.0
-
-**Status:** Tests and evaluation completed successfully.
+**Status: Tests and evaluation completed successfully.**
